@@ -82,31 +82,42 @@ solution_b$objval
 
 
 # --------------------------------------------------------------------
-# Part (c) – Add total calendar day constraint
+# Part (c) – Add per-factory 60-day limits
 # --------------------------------------------------------------------
 # TODO: Extend const.mat, const.dir, const.rhs
-# New constraint:
-# x1 + x2 + x3 <= 60
+# New constraints:
+#   x1 <= 60   (Factory A max days)
+#   x2 <= 60   (Factory B max days)
+#   x3 <= 60   (Factory C max days)
 
 const.mat_c <- rbind(
   const.mat,
   c(
+    # Constraint 4: x1 <= 60  → coefficients for x1, x2, x3
+    # ?, ?, ?
+  ),
+  c(
+    # Constraint 5: x2 <= 60  → coefficients for x1, x2, x3
+    # ?, ?, ?
+  ),
+  c(
+    # Constraint 6: x3 <= 60  → coefficients for x1, x2, x3
     # ?, ?, ?
   )
 )
 
 const.dir_c <- c(
   const.dir,
-  # "<="
+  # ? , ? , ?
 )
 
 const.rhs_c <- c(
   const.rhs,
-  # 60
+  # ? , ? , ?
 )
 
 solution_c <- lp(
-  direction   = "min",
+  direction    = "min",
   objective.in = objective.in,
   const.mat    = const.mat_c,
   const.dir    = const.dir_c,
@@ -123,3 +134,5 @@ solution_c$objval
 solution_c$duals
 solution_c$duals.from
 solution_c$duals.to
+
+
